@@ -1,0 +1,9 @@
+[user]
+	email = gochkin@gmail.com
+	name = Yegor Yegorov
+[core]
+	autocrlf = input
+[init]
+	defaultBranch = main
+[rebase]
+	updateRefs = true

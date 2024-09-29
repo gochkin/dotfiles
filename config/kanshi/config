@@ -1,0 +1,60 @@
+output "Sharp Corporation 0x1516 Unknown" {
+	alias $internal_display
+	mode 3840x2400@59.994Hz
+	scale 2 
+	position 0,0
+}
+
+profile home-bedroom {
+	output $internal_display mode 3840x2400@59.994Hz scale 1.75 position 2925,1440
+	output "Samsung Electric Company C49RG9x H1AK500000" mode 5120x1440@119.970Hz scale 1 position 0,0
+}
+
+profile home-kitchen {
+	output $internal_display mode 3840x2400@59.994Hz scale 1.75 position 0,0
+	output "Lenovo Group Limited T2224pD V9023HC3" mode 1920x1080@60.000Hz scale 1.0 position 0,0
+}
+
+profile mod-final-crew {
+	output $internal_display mode 3840x2400@59.994Hz scale 2 position 0,0
+	output "LG Electronics LG FULL HD 0x01010101" mode 1920x1080@60Hz scale 1 position 1920,0
+	exec swaymsg 'output $internal_display bg ~/data/media/wallpapers/challenge-accepted.png fill'
+}
+
+profile mod-shikum-netanya {
+	output $internal_display mode 1920x1200@59.999Hz scale 1.5 position 0,0
+	output "Hewlett Packard HP E222 6CM53810D0"
+	exec swaymsg 'output $internal_display mode 1920x1200@59.95Hz scale 1.2 position 0 0 bg ~/data/media/wallpapers/challenge-accepted.png fill'
+	exec swaymsg 'output "Hewlett Packard HP E222 6CM53810D0" mode 1920x1080@60Hz scale 1 position 1600 0 bg ~/data/media/wallpapers/it-will-try-to-break-you-tommorow.jpg fill'
+	exec swaymsg 'set "$ext" "Hewlett Packard HP E222 6CM53810D0"'
+}
+
+profile mod-city-plaza-office {
+	output $internal_display mode 1920x1200@59.95Hz scale 1.5 position 0,0
+	output "Hewlett Packard HP E222 6CM64613HY" mode 1920x1080@60Hz scale 1 position 1600,0
+	exec swaymsg 'output $internal_display bg ~/data/media/wallpapers/challenge-accepted.png fill'
+	exec swaymsg 'set "$ext" "Hewlett Packard HP E222 6CM64613HY"'
+	exec swaymsg 'output "Hewlett Packard HP E222 6CM64613HY" bg ~/data/media/wallpapers/it-will-try-to-break-you-tommorow.jpg fill'
+}
+
+profile mod-city-plaza-lobby {
+	output $internal_display mode 1920x1200@59.95Hz scale 1.5 position 0,0
+	output "Unknown HP E223 3CQ80308W0" mode 1920x1080@60Hz scale 1 position 1600,0
+	exec swaymsg 'output $internal_display bg ~/data/media/wallpapers/challenge-accepted.png fill'
+	exec swaymsg 'output "Unknown HP E223 3CQ80308W0" bg ~/data/media/wallpapers/it-will-try-to-break-you-tommorow.jpg fill'
+}
+
+profile dell-xps-15@trafficicons-office {
+	output "$internal_display" position 0,0
+	output "Dell Inc. DELL S2725HSM 149CD84" {
+		mode 1920x1080@120.000Hz
+		scale 1.0
+		position 1920,0
+	}
+}
+
+profile trafficicons-office-two-monitors {
+	output $internal_display mode 3840x2400@59.994Hz scale 2 position 0,0
+	output "Dell Inc. DELL S2725HS B7STHP3" mode  1920x1080@100.000Hz scale 1.0 position 2194,0
+	output "Dell Inc. DELL S2725HS J616L04" mode  1920x1080@100.000Hz scale 1.0 position 4114,0
+}

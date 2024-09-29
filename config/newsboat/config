@@ -1,0 +1,46 @@
+#### Feed #######################################
+
+## Reload all feeds on startup
+## parameters: [yes/no]; default value: no
+refresh-on-startup yes
+
+## Reload all feeds at startup and then automatically continiously every period of time (set by reload-time option)
+##  
+auto-reload yes
+
+## The number of parallel reload threads that shall be started when all feeds are reloaded.
+## parameters: <number>; default value: 1
+reload-threads 20
+
+## Set the browser command to use when opening an article in the browser.
+## Any occurrences of %u in <command> will be replaced by the URL being opened, enclosed in single quotes.
+## Any occurrences of %F in <command> will be replaced by the feed’s URL in single quotes.
+## parameters: <command>; default value: %BROWSER, otherwise lynx
+browser "qutebrowser %u"
+
+
+#### Key bindings ###############################
+
+## Go up one item in the list.
+bind-key k up
+
+## Go down one item in the list.
+bind-key j down
+
+## Reload all feeds
+bind-key ^R reload-all
+
+## Jump to the next unread article
+bind-key n next-unread
+
+## Use browser to open the URL associated with the current article, feed, or entry in the URL view.
+bind-key O open-in-browser
+
+## Use browser to open the URL associated with the current article, or entry in the URL view. When used in the article list, it will also mark the article as read.
+bind-key o open-in-browser-and-mark-read
+
+## Go to the next feed. This only works from the article list.
+bind-key P next-feed
+
+## Go to the previous feed. This only works from the article list.
+bind-key N prev-feed

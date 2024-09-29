@@ -1,0 +1,338 @@
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.bright]
+black = "#708CA9"
+blue = "#AA99FF"
+cyan = "#99FFEE"
+green = "#A2FF99"
+magenta = "#FF99CC"
+red = "#FFAA99"
+yellow = "#FFFF99"
+
+[colors.cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[colors.footer_bar]
+background = "#0B0D0F"
+foreground = "#F8F8F2"
+
+[colors.hints.end]
+background = "#0B0D0F"
+foreground = "#FFFF80"
+
+[colors.hints.start]
+background = "#FFFF80"
+foreground = "#0B0D0F"
+
+[colors.line_indicator]
+background = "None"
+foreground = "None"
+
+[colors.normal]
+black = "#708CA9"
+blue = "#9580FF"
+cyan = "#80FFEA"
+green = "#8AFF80"
+magenta = "#FF80BF"
+red = "#FF9580"
+white = "#F8F8F2"
+yellow = "#FFFF80"
+
+[colors.primary]
+background = "#0B0D0F"
+bright_foreground = "#FFFFFF"
+foreground = "#F8F8F2"
+
+[colors.search.focused_match]
+background = "#FFCA80"
+foreground = "#414D58"
+
+[colors.search.matches]
+background = "#8AFF80"
+foreground = "#414D58"
+
+[colors.selection]
+background = "#414D58"
+text = "CellForeground"
+
+[colors.vi_mode_cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[font]
+size = 10.0
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[schemes.afterglow.bright]
+black = "#636363"
+blue = "#7eaac7"
+cyan = "#86d3ce"
+green = "#909d63"
+magenta = "#aa6292"
+red = "#bc5653"
+white = "#f7f7f7"
+yellow = "#ebc17a"
+
+[schemes.afterglow.cursor]
+cursor = "#d9d9d9"
+text = "#2c2c2c"
+
+[schemes.afterglow.dim]
+black = "#232323"
+blue = "#556b79"
+cyan = "#5c8482"
+green = "#5e6547"
+magenta = "#6e4962"
+red = "#74423f"
+white = "#828282"
+yellow = "#8b7653"
+
+[schemes.afterglow.normal]
+black = "#1c1c1c"
+blue = "#7eaac7"
+cyan = "#86d3ce"
+green = "#909d63"
+magenta = "#aa6292"
+red = "#bc5653"
+white = "#cacaca"
+yellow = "#ebc17a"
+
+[schemes.afterglow.primary]
+background = "#2c2c2c"
+bright_background = "#3a3a3a"
+bright_foreground = "#d9d9d9"
+dim_background = "#202020"
+dim_foreground = "#dbdbdb"
+foreground = "#d6d6d6"
+
+[schemes.breeze.bright]
+black = "0x7f8c8d"
+blue = "0x3daee9"
+cyan = "0x16a085"
+green = "0x1cdc9a"
+magenta = "0x8e44ad"
+red = "0xc0392b"
+white = "0xffffff"
+yellow = "0xfdbc4b"
+
+[schemes.breeze.dim]
+black = "0x31363b"
+blue = "0x1b668f"
+cyan = "0x186c60"
+green = "0x17a262"
+magenta = "0x614a73"
+red = "0x783228"
+white = "0x63686d"
+yellow = "0xb65619"
+
+[schemes.breeze.normal]
+black = "0x232627"
+blue = "0x1d99f3"
+cyan = "0x1abc9c"
+green = "0x11d116"
+magenta = "0x9b59b6"
+red = "0xed1515"
+white = "0xfcfcfc"
+yellow = "0xf67400"
+
+[schemes.breeze.primary]
+background = "0x232627"
+bright_background = "0x000000"
+bright_foreground = "0xffffff"
+dim_background = "0x31363b"
+dim_foreground = "0xeff0f1"
+foreground = "0xfcfcfc"
+
+[schemes.dracula-pro-van-helsing]
+white = "#FFFFFF"
+
+[schemes.dracula-pro-van-helsing.bright]
+black = "#708CA9"
+blue = "#AA99FF"
+cyan = "#99FFEE"
+green = "#A2FF99"
+magenta = "#FF99CC"
+red = "#FFAA99"
+yellow = "#FFFF99"
+
+[schemes.dracula-pro-van-helsing.cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[schemes.dracula-pro-van-helsing.footer_bar]
+background = "#0B0D0F"
+foreground = "#F8F8F2"
+
+[schemes.dracula-pro-van-helsing.hints.end]
+background = "#0B0D0F"
+foreground = "#FFFF80"
+
+[schemes.dracula-pro-van-helsing.hints.start]
+background = "#FFFF80"
+foreground = "#0B0D0F"
+
+[schemes.dracula-pro-van-helsing.line_indicator]
+background = "None"
+foreground = "None"
+
+[schemes.dracula-pro-van-helsing.normal]
+black = "#708CA9"
+blue = "#9580FF"
+cyan = "#80FFEA"
+green = "#8AFF80"
+magenta = "#FF80BF"
+red = "#FF9580"
+white = "#F8F8F2"
+yellow = "#FFFF80"
+
+[schemes.dracula-pro-van-helsing.primary]
+background = "#0B0D0F"
+bright_foreground = "#FFFFFF"
+foreground = "#F8F8F2"
+
+[schemes.dracula-pro-van-helsing.search.focused_match]
+background = "#FFCA80"
+foreground = "#414D58"
+
+[schemes.dracula-pro-van-helsing.search.matches]
+background = "#8AFF80"
+foreground = "#414D58"
+
+[schemes.dracula-pro-van-helsing.selection]
+background = "#414D58"
+text = "CellForeground"
+
+[schemes.dracula-pro-van-helsing.vi_mode_cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[schemes.nord.bright]
+black = "0x4C566A"
+blue = "0x81A1C1"
+cyan = "0x8FBCBB"
+green = "0xA3BE8C"
+magenta = "0xB48EAD"
+red = "0xBF616A"
+white = "0xECEFF4"
+yellow = "0xEBCB8B"
+
+[schemes.nord.normal]
+black = "0x3B4252"
+blue = "0x81A1C1"
+cyan = "0x88C0D0"
+green = "0xA3BE8C"
+magenta = "0xB48EAD"
+red = "0xBF616A"
+white = "0xE5E9F0"
+yellow = "0xEBCB8B"
+
+[schemes.nord.primary]
+background = "0x2E3440"
+foreground = "0xD8DEE9"
+
+[schemes.taerminal.bright]
+black = "0x6f6f6f"
+blue = "0xc2e3ff"
+cyan = "0xc0e9f8"
+green = "0xd6fcba"
+magenta = "0xffc6ff"
+red = "0xfe978b"
+white = "0xffffff"
+yellow = "0xfffed5"
+
+[schemes.taerminal.cursor]
+background = "0xf0f0f0"
+foreground = "0x26282a"
+
+[schemes.taerminal.normal]
+black = "0x26282a"
+blue = "0x8bbce5"
+cyan = "0xa2e1f8"
+green = "0xb4fb73"
+magenta = "0xffb2fe"
+red = "0xff8878"
+white = "0xf1f1f1"
+yellow = "0xfffcb7"
+
+[schemes.taerminal.primary]
+background = "0x26282a"
+foreground = "0xf0f0f0"
+
+[schemes.tomorrow-night]
+indexed_colors = []
+
+[schemes.tomorrow-night.bright]
+black = "#666666"
+blue = "#7aa6da"
+cyan = "#70c0b1"
+green = "#b9ca4a"
+magenta = "#c397d8"
+red = "#d54e53"
+white = "#eaeaea"
+yellow = "#e7c547"
+
+[schemes.tomorrow-night.cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[schemes.tomorrow-night.dim]
+black = "#131415"
+blue = "#556a7d"
+cyan = "#5b7d78"
+green = "#777c44"
+magenta = "#75617b"
+red = "#864343"
+white = "#828482"
+yellow = "#9e824c"
+
+[schemes.tomorrow-night.normal]
+black = "#1d1f21"
+blue = "#81a2be"
+cyan = "#8abeb7"
+green = "#b5bd68"
+magenta = "#b294bb"
+red = "#cc6666"
+white = "#c5c8c6"
+yellow = "#f0c674"
+
+[schemes.tomorrow-night.primary]
+background = "#1d1f21"
+bright_foreground = "#eaeaea"
+dim_foreground = "#828482"
+foreground = "#c5c8c6"
+
+[schemes.tomorrow-night.search]
+background = "#ffffff"
+foreground = "#000000"
+
+[schemes.tomorrow-night.search.bar]
+background = "#c5c8c6"
+foreground = "#1d1f21"
+
+[schemes.tomorrow-night.selection]
+background = "CellForeground"
+text = "CellBackground"
+
+[schemes.tomorrow-night.vi_mode_cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[window]
+dynamic_title = true

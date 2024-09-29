@@ -1,0 +1,527 @@
+# Variables
+#
+# set your mod key
+set $mod Mod4
+
+# Direction keys
+set $left  h
+set $down  j
+set $up    k
+set $right l
+
+# Font for window titles. Will also be used by the bar unless a different font
+# is used in the bar {} block below.
+# text rendering and scalability on retina/hidpi displays (thanks to pango).
+font pango:FiraGo 11
+
+# Gaps
+gaps inner 10
+gaps outer 0
+smart_gaps on
+
+#
+# Borders
+#
+default_border pixel 3
+bindsym --to-code $mod+b border toggle
+
+# Your preferred terminal emulator
+# set $term konsole
+#set $term alacritty
+set $term foot
+
+# Your preferred internet browser
+set $browser firefox
+set $editor neovide
+
+#treat correctly the popups during fullscreen
+popup_during_fullscreen smart
+
+# The combination of xss-lock, nm-applet and pactl is a popular choice, so
+# they are included here as an example. Modify as you see fit.
+
+# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
+# screen before suspend. Use loginctl lock-session to lock your screen.
+# exec xss-lock --transfer-sleep-lock -- i3lock --nofork
+
+
+# Control the brightness of the screen
+bindsym --locked XF86MonBrightnessDown exec brightnessctl --machine-readable set 5%- | cut --delimiter=',' --fields=3 > $XDG_RUNTIME_DIR/wob/brightness.sock
+bindsym --locked XF86MonBrightnessUp exec brightnessctl --machine-readable set +5% | cut --delimiter=',' --fields=3 > $XDG_RUNTIME_DIR/wob/brightness.sock
+
+# Connect to bluetooth device
+mode "connect" {
+	bindsym --to-code c exec bluetoothctl connect $(bluetoothctl devices Paired | grep Device | rofi -dmenu -markup -mesg 'Choose BT device to connect to' -p "Device Name: " -display-column-separator ' ' -display-columns 3 -i | cut --delimiter=' ' --fields=2); mode "default" 
+	bindsym --to-code d exec bluetoothctl disconnect $(bluetoothctl devices Connected | cut -d ' ' -f 2- | rofi -dmenu -markup -p "Choose BT device to disconnect from-> " | cut -d ' ' -f 1); mode "default" 
+	bindsym --to-code e exec bluetoothctl connect AC:80:0A:28:09:48; mode "default" 
+	bindsym --to-code h exec bluetoothctl connect 70:26:05:57:62:FA; mode "default" 
+
+	bindsym --to-code Escape mode "default"
+}
+bindsym --to-code $mod+c mode "connect"
+
+# Clipboard
+# Great clipboard managers:
+# https://github.com/Slackadays/Clipboard
+# https://github.com/sentriz/cliphist
+# https://github.com/hluk/CopyQ
+# exec wl-paste --watch cliphist store 
+
+
+# Control network
+mode "network" {
+	bindsym --to-code r exec nmcli device wifi rescan; mode "default" 
+	bindsym --to-code d exec nmcli radio wifi off; mode "default" 
+	bindsym --to-code e exec nmcli radio wifi on; mode "default" 
+	bindsym --to-code c exec $term -e nmtui-connect; mode "default" 
+
+	bindsym --to-code Escape mode "default"
+}
+bindsym --to-code $mod+Shift+n mode "network"
+
+# Your preferred application launcher
+# Note: it's recommended that you pass the final command to sway
+# set $menu dmenu_path | fzf | xargs swaymsg exec 
+# set $menu krunner
+set $menu exec rofi -show combi
+
+# Switch window
+bindsym --to-code $mod+Shift+w exec rofi -show window
+
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in @datadir@/backgrounds/sway/)
+output * bg ~/data/media/wallpapers/motivational-3-wallpaper-1080p-HD.jpg fill
+# exec ~/.azotebg	 
+
+# Configure displays
+# Example configuration:
+#
+# the main laptop display
+
+set $laptop-display eDP-1 
+bindsym --to-code --locked $mod+z output $laptop-display toggle
+bindswitch --reload --locked lid:on output $laptop-display disable
+bindswitch --reload --locked lid:off output $laptop-display enable 
+
+bindsym --to-code --locked $mod+period exec kanshictl reload
+# monitor at work - final crew
+# output 'Goldstar Company Ltd LG IPS FULLHD' resolution 1920x1080@60Hz scale 1 position 1920 0
+# monitor at work - city plaza
+# output 'Unknown HP E223 3CQ80308W0' resolution 1920x1080@60Hz scale 1 position 1920 0
+# super ultrawide monitor at home
+# output 'Samsung Electric Company C49RG9x H1AK500000' resolution 5120x1440@60Hz scale 1 position 1920 0
+focus output eDP-1
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock --daemonize' \
+#          timeout 600 'swaymsg "output * dpms off"' \
+#               resume 'swaymsg "output * dpms on"' \
+#          before-sleep 'swaylock --daemonize'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+#set $lock 'swaylock --indicator-radius 100 --font FiraGO --font-size 22 --daemonize --show-keyboard-layout --show-failed-attempts --ignore-empty-password --image ~/data/media/wallpapers/stay-positive.jpg'
+set $lock 'swaylock'
+
+exec swayidle -w
+
+# Inhibit current view until it closed
+bindsym --to-code $mod+Shift+i inhibit_idle open 
+
+### Input configuration
+#
+# Example configuration:
+#
+#   input "2:14:SynPS/2_Synaptics_TouchPad" {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+#
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+# Read `man 5 sway-input` for more information about this section.
+
+input type:keyboard {
+	xkb_layout "us,il,ru"
+}
+
+mode "system" {
+	bindsym --to-code c exec ~/scripts/pamac-updates-notifier; mode "default"
+	bindsym --to-code u exec foot fish --command "pamac update" --command "fish"; mode "default"
+	bindsym --to-code --locked r exec systemctl reboot; mode "default" 
+	bindsym --to-code --locked w exec "if pgrep wlsunset; then pkill wlsunset; else exec wlsunset -l 32.08 -L 34.76; fi;";  mode "default" 
+	bindsym --to-code --locked p exec systemctl poweroff; mode "default" 
+	bindsym --to-code --locked s exec systemctl suspend; mode "default" 
+	bindsym --to-code --locked Shift+s exec systemctl hybrid-sleep; mode "default" 
+	bindsym --to-code --locked h exec systemctl hibernate; mode "default" 
+	bindsym --to-code t exec foot fish --command "htop"; mode "default" 
+	bindsym --to-code l exec $lock; mode "default"
+	bindsym --to-code --locked o output * dpms off; mode "default"
+	bindsym --to-code --locked Shift+o output * dpms on; mode "default"
+	# Temporary cancel swayildle timeouts
+	bindsym --to-code a exec systemd-inhibit --what=idle sleep infinity; mode "default"
+	bindsym --to-code --locked m mode "monitors" 
+
+	bindsym --to-code --locked Escape mode "default"
+}
+bindsym --to-code --locked $mod+y mode "system"
+
+mode "monitors" {
+	bindsym --to-code --locked e output $$ext dpms off; mode "default"
+	bindsym --to-code --locked Shift+e output $$ext dpms on; mode "default"
+
+	bindsym --to-code --locked i output eDP-1 dpms off; mode "default"
+	bindsym --to-code --locked Shift+i output eDP-1 dpms on; mode "default"
+
+	bindsym --to-code --locked a output * dpms off; mode "default"
+	bindsym --to-code --locked Shift+a output * dpms on; mode "default"
+
+	bindsym --to-code --locked Escape mode "default"
+}
+
+
+mode "keyboard" {
+	bindsym --to-code --locked e input * xkb_switch_layout 0; mode "default"
+	bindsym --to-code --locked h input * xkb_switch_layout 1; mode "default"
+	bindsym --to-code --locked r input * xkb_switch_layout 2; mode "default"
+
+	bindsym --to-code Escape mode "default"
+}
+bindsym --to-code --locked $mod+t mode "keyboard"
+
+input type:touchpad {
+	dwt enabled
+	tap enabled
+	natural_scroll enabled
+	middle_emulation enabled
+	pointer_accel 0.5
+	accel_profile adaptive
+}
+
+
+# >>> Avoid tiling for non-Plasma stuff <<<
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_role="Preferences"] floating enable
+for_window [window_role="About"] floating enable 
+for_window [app_id=".*polkit-.*-authentication-agent.*"] floating enable
+for_window [app_id="com.github.hluk.copyq"] floating enable
+
+
+
+### Key bindings
+#
+# Basics:
+#
+	# Start a terminal
+	bindsym --to-code $mod+Return exec $term
+
+	# Kill focused window
+	bindsym --to-code $mod+q kill
+
+	# Start your launcher
+	bindsym --to-code $mod+d $menu
+
+	# Drag floating windows by holding down $mod and left mouse button.
+	# Resize them with right mouse button + $mod.
+	# Despite the name, also works for non-floating windows.
+	# Change normal to inverse to use left mouse button for resizing and right
+	# mouse button for dragging.
+	floating_modifier $mod normal
+
+	# Reload the configuration file
+	bindsym --locked --to-code $mod+Shift+c reload; exec notify-send 'Sway just reloaded'
+
+	mode "sway" {
+		bindsym --to-code e exit
+		bindsym --to-code c reload
+
+		bindsym --to-code Escape mode "default"
+	}
+	
+	bindsym --to-code $mod+Shift+e mode "sway"; \
+	                               exec swaynag -t warning -m 'What do you want to do with sway?' -b 'c - reload config' 'swaymsg reload' -b 'e - exit sway' 'swaymsg exit'
+#
+# Moving around:
+#
+	# Move your focus around
+	bindsym --to-code $mod+$left focus left
+	bindsym --to-code $mod+$down focus down
+	bindsym --to-code $mod+$up focus up
+	bindsym --to-code $mod+$right focus right
+	# Or use $mod+[up|down|left|right]
+	bindsym --to-code $mod+Left focus left
+	bindsym --to-code $mod+Down focus down
+	bindsym --to-code $mod+Up focus up
+	bindsym --to-code $mod+Right focus right
+
+	# Move the focused window with the same, but add Shift
+	bindsym --to-code $mod+Shift+$left move left
+	bindsym --to-code $mod+Shift+$down move down
+	bindsym --to-code $mod+Shift+$up move up
+	bindsym --to-code $mod+Shift+$right move right
+	# Ditto, with arrow keys
+	bindsym --to-code $mod+Shift+Left move left
+	bindsym --to-code $mod+Shift+Down move down
+	bindsym --to-code $mod+Shift+Up move up
+	bindsym --to-code $mod+Shift+Right move right
+
+	bindsym --to-code Alt+$left focus output left
+	bindsym --to-code Alt+$down focus output down
+	bindsym --to-code Alt+$up focus output up
+	bindsym --to-code Alt+$right focus output right
+#
+# Workspaces:
+#
+	# Define names for default workspaces for which we configure key bindings later on.
+	# We use variables to avoid repeating the names in multiple places.
+	set $ws1 1:code
+	set $ws2 2:code
+	set $ws3 3:comm
+	set $ws4 4:manage
+	set $ws5 5:browse
+	set $ws6 6:work
+	set $ws7 7:work
+	set $ws8 8:ai
+	set $ws9 9
+
+	# Switch to workspace
+	bindsym --to-code $mod+1 workspace number $ws1
+	bindsym --to-code $mod+2 workspace number $ws2
+	bindsym --to-code $mod+3 workspace number $ws3
+	bindsym --to-code $mod+4 workspace number $ws4
+	bindsym --to-code $mod+5 workspace number $ws5
+	bindsym --to-code $mod+6 workspace number $ws6
+	bindsym --to-code $mod+7 workspace number $ws7
+	bindsym --to-code $mod+8 workspace number $ws8
+	bindsym --to-code $mod+9 workspace number $ws9
+	
+	bindsym --to-code $mod+0 exec swaymsg rename workspace to $(rofi -dmenu -markup -mesg "You can add optional num: to the name for fast switching to workspace" -p "Change current workspace name to -> ")
+
+	# Move focused container to workspace
+	bindsym --to-code $mod+Shift+1 move container to workspace number $ws1
+	bindsym --to-code $mod+Shift+2 move container to workspace number $ws2
+	bindsym --to-code $mod+Shift+3 move container to workspace number $ws3
+	bindsym --to-code $mod+Shift+4 move container to workspace number $ws4
+	bindsym --to-code $mod+Shift+5 move container to workspace number $ws5
+	bindsym --to-code $mod+Shift+6 move container to workspace number $ws6
+	bindsym --to-code $mod+Shift+7 move container to workspace number $ws7
+	bindsym --to-code $mod+Shift+8 move container to workspace number $ws8
+	bindsym --to-code $mod+Shift+9 move container to workspace number $ws9
+
+	# Move workspace
+	bindsym --to-code $mod+Ctrl+l move workspace to output right
+	bindsym --to-code $mod+Ctrl+h move workspace to output left
+	bindsym --to-code $mod+Ctrl+j move workspace to output down
+	bindsym --to-code $mod+Ctrl+k move workspace to output up
+	bindsym --to-code $mod+Ctrl+e move workspace to output $$ext
+	bindsym --to-code $mod+Ctrl+i move workspace to output eDP-1
+	# Note: workspaces can have any name you want, not just numbers.
+	# We just use 1-10 as the default.
+#
+# Layout stuff:
+#
+	# You can "split" the current object of your focus with
+	# for horizontal and vertical splits
+	# respectively.
+	bindsym --to-code $mod+i splith
+	bindsym --to-code $mod+v splitv
+
+	# Switch the current container between different layout styles
+	bindsym --to-code $mod+s layout stacking
+	bindsym --to-code $mod+w layout tabbed
+	bindsym --to-code $mod+e layout toggle split
+
+	# Make the current focus fullscreen
+	bindsym --to-code $mod+f fullscreen toggle
+	# Make the current focus fullscreen and spans across all outputs
+	bindsym --to-code $mod+Shift+f fullscreen toggle global
+
+	# Toggle the current focus between tiling and floating mode
+	bindsym --to-code $mod+Ctrl+Space floating toggle
+
+	# Swap focus between the tiling area and the floating area
+	bindsym --to-code Alt+Space focus mode_toggle
+
+	# Move focus to the child container
+	bindsym --to-code $mod+Shift+a focus child 
+
+	# Move focus to the parent container
+	bindsym --to-code $mod+a focus parent
+#
+# Scratchpad:
+#
+	# Sway has a "scratchpad", which is a bag of holding for windows.
+	# You can send windows there and get them back later.
+
+	# Move the currently focused window to the scratchpad
+	bindsym --to-code $mod+Shift+s move to scratchpad
+
+	# Show the next scratchpad window or hide the focused scratchpad window.
+	# If there are multiple scratchpad windows, this command cycles through them.
+	bindsym --to-code $mod+Tab scratchpad show
+#
+# Resizing containers:
+#
+	mode "resize" {
+		set $small 10
+		set $big   25
+		# left will shrink the containers width
+		# right will grow the containers width
+		# up will shrink the containers height
+		# down will grow the containers height
+		bindsym --to-code 1            resize set    width  10 ppt; mode "default"
+		bindsym --to-code 2            resize set    width  25 ppt; mode "default"
+		bindsym --to-code 3            resize set    width  33 ppt; mode "default"
+		bindsym --to-code 4            resize set    width  40 ppt; mode "default"
+		bindsym --to-code 5            resize set    width  50 ppt; mode "default"
+		bindsym --to-code 6            resize set    width  66 ppt; mode "default"
+		bindsym --to-code 7            resize set    width  75 ppt; mode "default"
+  
+		bindsym --to-code v+3          resize set    height 33 ppt; mode "default"
+		bindsym --to-code v+5          resize set    height 50 ppt; mode "default"
+		bindsym --to-code v+6          resize set    height 66 ppt; mode "default"
+		bindsym --to-code v+7          resize set    height 75 ppt; mode "default"
+		bindsym --to-code v+0          resize set    height 100 ppt; mode "default"
+
+		bindsym --to-code $right       resize grow   width  $small
+		bindsym --to-code $left        resize shrink width  $small
+		bindsym --to-code $up          resize shrink height $small
+		bindsym --to-code $down        resize grow   height $small
+		bindsym --to-code Shift+$left  resize shrink width  $big
+		bindsym --to-code Shift+$down  resize grow   height $big
+		bindsym --to-code Shift+$up    resize shrink height $big
+		bindsym --to-code Shift+$right resize grow   width  $big
+
+		bindsym --to-code m       resize set width 75 ppt height 75 ppt; move position center; mode "default"
+		bindsym --to-code Shift+f resize set width 200 ppt height 100 ppt; move absolute position 0 px 0 px; mode "default"
+
+		# Return to default mode
+
+		# Return to default mode
+		bindsym --to-code Escape mode "default"
+	}
+	bindsym --to-code $mod+r mode "resize"
+
+	# Use pactl to adjust volume in PulseAudio.
+	set $send-volume-to-wob pamixer --get-volume > $XDG_RUNTIME_DIR/wob/volume.sock
+	bindsym --locked Alt+XF86AudioRaiseVolume   exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && $send-volume-to-wob
+	bindsym --locked Alt+XF86AudioLowerVolume   exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && $send-volume-to-wob
+	bindsym --locked XF86AudioRaiseVolume       exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+ && $send-volume-to-wob 
+	bindsym --locked XF86AudioLowerVolume       exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%- && $send-volume-to-wob 
+	bindsym --locked Shift+XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 20%+ && $send-volume-to-wob 
+	bindsym --locked Shift+XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 20%- && $send-volume-to-wob 
+	bindsym --locked XF86AudioMute              exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && $send-volume-to-wob 
+	bindsym --locked XF86AudioMicMute           exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && $send-volume-to-wob 
+	bindsym --locked XF86AudioPlay              exec playerctl play-pause
+	bindsym --locked XF86AudioNext              exec playerctl next
+	bindsym --locked XF86AudioPrev              exec playerctl previous
+
+	mode "volume control" {
+		bindsym --to-code --locked 1 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  10% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 2 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  20% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 3 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  30% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 4 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  40% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 5 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  50% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 6 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  60% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 7 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  70% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 8 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  80% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 9 exec wpctl set-volume @DEFAULT_AUDIO_SINK@  90% && $send-volume-to-wob; mode "default"
+		bindsym --to-code --locked 0 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 100% && $send-volume-to-wob; mode "default"
+		
+		bindsym --to-code --locked Escape mode "default"
+	}
+	bindsym --to-code --locked $mod+Shift+v mode "volume control"
+#
+
+bindsym --to-code $mod+o mode "open"
+
+mode "open" {
+	
+	bindsym --to-code d mode "dolphin"
+	
+	bindsym --to-code r       exec $term -e ranger; mode "default"
+	bindsym --to-code Shift+r exec xdg-open ~/Applications/RemNote-1.1.6_553b153019a9e6d4410f8041e0a89f1e.AppImage; mode "default"
+	bindsym --to-code s       exec spotify; mode "default"
+	bindsym --to-code e       exec emacs; mode "default"
+	bindsym --to-code w       exec qutebrowser --target window :"quickmark-load -t wa" ; mode "default"
+	bindsym --to-code i       exec $editor "$XDG_CONFIG_HOME/sway/config"; mode "default"
+	bindsym --to-code l       exec mupdf ~/data/documents/planck-keyboard-layout.pdf; mode "default"
+	bindsym --to-code n       exec notion-app; mode "default"
+	bindsym --to-code q       exec qutebrowser; mode "default"
+	bindsym --to-code Shift+q exec qutebrowser --temp-basedir --config-py $XDG_CONFIG_HOME/qutebrowser/config.py; mode "default"
+
+	# back to normal
+	bindsym --to-code Escape mode "default"
+}
+
+mode "dolphin" {
+	
+	bindsym --to-code d exec dolphin ; mode "default"
+
+	bindsym --to-code l exec dolphin "$HOME/education/IDC/current-semester/linear-algebra-2/"; \
+			exec $browser --new-window "https://moodle.idc.ac.il/2020/course/view.php?id=201964" \
+													"https://piazza.com/class/k8491zq6l6r2ew" \
+							"https://mail.google.com/mail/u/0/#label/IDC%2FCourses%2FLinear+algebra+2"; \
+			mode "default"
+
+	bindsym --to-code c exec dolphin "$HOME/.config/"; mode "default"
+	bindsym --to-code s exec dolphin "$HOME/education/IDC/current-semester/"; mode "default"
+	
+	bindsym --to-code Escape mode "default"
+
+}
+
+
+mode "notifications" {
+	bindsym --to-code Return exec makoctl invoke; exec makoctl dismiss; mode "default"
+	bindsym --to-code d exec makoctl dismiss
+
+	bindsym --to-code Shift+d exec makoctl dismiss -a; mode "default"
+
+	bindsym --to-code Escape mode "default"
+}
+bindsym --to-code $mod+n mode "notifications"
+
+
+mode "bar" {
+	bindsym --to-code d bar mode dock; mode "default"
+	bindsym --to-code h bar mode hide; mode "default"
+	
+	bindsym --to-code Escape mode "default"
+}
+bindsym --to-code $mod+shift+b mode "bar"
+
+
+bindsym --to-code Ctrl+Alt+s exec grim -g "$(slurp)" ~/data/media/screenshots/scrn-$(date +"%Y-%m-%d-%H-%M-%S").png
+# bindsym --to-code Ctrl+Shift+s exec grim -g "$(slurp)" -t png - | wl-copy --type "image/png" 
+bindsym --to-code Ctrl+Shift+s exec grim -g "$(slurp)" -t png - | swappy -f -
+# bindsym --to-code Ctrl+Shift+a exec grim -o $(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name') -t png - | wl-copy --type "image/png" 
+bindsym --to-code Ctrl+Shift+a exec grim -o $(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name') -t png - | swappy -f -
+
+
+xwayland enable
+
+# GTK on wayland ignores some settings in gtk config file and uses values from gsetting. To avoid defining and applying those settings here, we just run a script that imports ignored settings in gtk config file into gsettings
+exec_always import-gtk3-settings-to-gsettings
+
+
+# This is ugly quick and dirty fix for blueman applet missing DISPLAY env variable.
+# It is very bad solution. Please learn more about systemd, environment.d, blueman-aplet starting and xwayland starting units, as DISPLAY variable should be available befor applet is started.
+exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+exec systemctl --user restart blueman-applet 
+
+# Launch polkit agent
+exec_always systemctl --user restart plasma-polkit-agent
+
+include /etc/sway/config.d/*

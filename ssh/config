@@ -1,0 +1,34 @@
+Host github-trafficicons
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/github-trafficicons
+	IdentitiesOnly yes
+
+Host gitlab
+	HostName gitlab.com
+	User git
+	IdentityFile ~/.ssh/gitlab
+	IdentitiesOnly yes
+
+Host automation
+	HostName 35.240.93.35
+	User root
+	IdentityFile  ~/.ssh/gcp-trafficicons
+	CheckHostIP no
+	HashKnownHosts no
+	IdentitiesOnly yes
+	StrictHostKeyChecking yes
+	SetEnv TERM=xterm-color EDITOR=vim
+	RequestTTY yes
+
+Host metabase
+	HostName 34.38.73.98
+	User root
+	IdentityFile  ~/.ssh/gcp-trafficicons
+	CheckHostIP no
+	HashKnownHosts no
+	IdentitiesOnly yes
+	StrictHostKeyChecking yes
+	SetEnv COLORTERM=truecolor EDITOR=vim
+	RequestTTY yes
+

@@ -1,0 +1,9 @@
+set surround
+
+set showmode
+set so=5
+set incsearch
+set nu
+
+""" Idea specific settings ------------------
+set ideajoin
