@@ -21,7 +21,7 @@ Host automation
 	SetEnv TERM=xterm-color EDITOR=vim
 	RequestTTY yes
 
-Host metabase
+Host binder
 	HostName 34.38.73.98
 	User root
 	IdentityFile  ~/.ssh/gcp-trafficicons
