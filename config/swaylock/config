@@ -1,4 +1,5 @@
-ignore-empty-password
+# Don't ignore empty password because we want to be able to authenticate with finger prints
+#ignore-empty-password
 
 indicator-radius=200
 indicator-thickness=15
