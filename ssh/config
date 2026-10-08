@@ -1,34 +1,57 @@
 Host github-trafficicons
-	HostName github.com
-	User git
-	IdentityFile ~/.ssh/github-trafficicons
-	IdentitiesOnly yes
+	HostName = github.com
+	User = git
+	IdentityFile = ~/.ssh/github-trafficicons
+	IdentitiesOnly = yes
 
 Host gitlab
-	HostName gitlab.com
-	User git
-	IdentityFile ~/.ssh/gitlab
-	IdentitiesOnly yes
+	HostName = gitlab.com
+	User = git
+	IdentityFile = ~/.ssh/gitlab
+	IdentitiesOnly = yes
+
+Host github
+	HostName = github.com
+	User = git
+	IdentityFile = ~/.ssh/github-yegorov-tech
+	IdentitiesOnly = yes
+
+Host github.com
+	HostName = github.com
+	User = git
+	IdentityFile = ~/.ssh/github-personal
+	IdentitiesOnly = yes
 
 Host automation
-	HostName 35.240.93.35
-	User root
-	IdentityFile  ~/.ssh/gcp-trafficicons
-	CheckHostIP no
-	HashKnownHosts no
-	IdentitiesOnly yes
-	StrictHostKeyChecking yes
-	SetEnv TERM=xterm-color EDITOR=vim
-	RequestTTY yes
+	HostName = 35.240.93.35
+	User = root
+	IdentityFile =  ~/.ssh/gcp-trafficicons
+	CheckHostIP = no
+	HashKnownHosts = no
+	IdentitiesOnly = yes
+	StrictHostKeyChecking = yes
+	SetEnv = COLORTERM=truecolor EDITOR=vim
+	RequestTTY = yes
 
 Host binder
-	HostName 34.38.73.98
-	User root
-	IdentityFile  ~/.ssh/gcp-trafficicons
-	CheckHostIP no
-	HashKnownHosts no
-	IdentitiesOnly yes
-	StrictHostKeyChecking yes
-	SetEnv COLORTERM=truecolor EDITOR=vim
-	RequestTTY yes
+	HostName = 34.38.73.98
+	User = root
+	IdentityFile =  ~/.ssh/gcp-trafficicons
+	CheckHostIP = no
+	HashKnownHosts = no
+	IdentitiesOnly = yes
+	StrictHostKeyChecking = yes
+	SetEnv = COLORTERM=truecolor EDITOR=vim
+	RequestTTY = yes
+
+Host unifi-console-ti
+	HostName = 192.168.1.1
+	User = root
+	IdentityFile =  ~/.ssh/gcp-trafficicons
+	CheckHostIP = no
+	HashKnownHosts = no
+	IdentitiesOnly = yes
+	StrictHostKeyChecking = yes
+	SetEnv = COLORTERM=truecolor EDITOR=vim
+	RequestTTY = yes
 

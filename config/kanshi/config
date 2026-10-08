@@ -6,8 +6,12 @@ output "Sharp Corporation 0x1516 Unknown" {
 }
 
 profile home-bedroom {
-	output $internal_display mode 3840x2400@59.994Hz scale 1.75 position 2925,1440
-	output "Samsung Electric Company C49RG9x H1AK500000" mode 5120x1440@119.970Hz scale 1 position 0,0
+	output $internal_display scale 1.75 position 2925,1440
+	output "Samsung Electric Company C49RG9x H1AK500000" {
+		mode 5120x1440@119.970Hz
+		scale 1
+		position 0,0
+	}
 }
 
 profile home-kitchen {
@@ -44,7 +48,7 @@ profile mod-city-plaza-lobby {
 	exec swaymsg 'output "Unknown HP E223 3CQ80308W0" bg ~/data/media/wallpapers/it-will-try-to-break-you-tommorow.jpg fill'
 }
 
-profile dell-xps-15@trafficicons-office {
+profile dell_xps_15@trafficicons_office#one_monitor {
 	output "$internal_display" position 0,0
 	output "Dell Inc. DELL S2725HSM 149CD84" {
 		mode 1920x1080@120.000Hz
@@ -58,3 +62,4 @@ profile trafficicons-office-two-monitors {
 	output "Dell Inc. DELL S2725HS B7STHP3" mode  1920x1080@100.000Hz scale 1.0 position 2194,0
 	output "Dell Inc. DELL S2725HS J616L04" mode  1920x1080@100.000Hz scale 1.0 position 4114,0
 }
+

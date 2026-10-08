@@ -27,8 +27,8 @@ export MOZ_DBUS_REMOTE=1
 # export GTK_USE_PORTAL=0     # use kde file chooser; shouldn't be set globally, this variable used only for flatpaks? if needed set per application?
 
 # set default shell and terminal
-export SHELL=/usr/bin/zsh
-export TERM=alacritty
+#export SHELL=/usr/bin/zsh
+#export TERM=alacritty
 
 # set default web browser for the terminal apps
 export BROWSER=qutebrowser

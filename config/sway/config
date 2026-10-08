@@ -44,7 +44,6 @@ popup_during_fullscreen smart
 # screen before suspend. Use loginctl lock-session to lock your screen.
 # exec xss-lock --transfer-sleep-lock -- i3lock --nofork
 
-
 # Control the brightness of the screen
 bindsym --locked XF86MonBrightnessDown exec brightnessctl --machine-readable set 5%- | cut --delimiter=',' --fields=3 > $XDG_RUNTIME_DIR/wob/brightness.sock
 bindsym --locked XF86MonBrightnessUp exec brightnessctl --machine-readable set +5% | cut --delimiter=',' --fields=3 > $XDG_RUNTIME_DIR/wob/brightness.sock
@@ -450,14 +449,10 @@ mode "open" {
 	
 	bindsym --to-code d mode "dolphin"
 	
-	bindsym --to-code r       exec $term -e ranger; mode "default"
-	bindsym --to-code Shift+r exec xdg-open ~/Applications/RemNote-1.1.6_553b153019a9e6d4410f8041e0a89f1e.AppImage; mode "default"
+	bindsym --to-code r       exec $term -e yazi; mode "default"
 	bindsym --to-code s       exec spotify; mode "default"
-	bindsym --to-code e       exec emacs; mode "default"
-	bindsym --to-code w       exec qutebrowser --target window :"quickmark-load -t wa" ; mode "default"
 	bindsym --to-code i       exec $editor "$XDG_CONFIG_HOME/sway/config"; mode "default"
 	bindsym --to-code l       exec mupdf ~/data/documents/planck-keyboard-layout.pdf; mode "default"
-	bindsym --to-code n       exec notion-app; mode "default"
 	bindsym --to-code q       exec qutebrowser; mode "default"
 	bindsym --to-code Shift+q exec qutebrowser --temp-basedir --config-py $XDG_CONFIG_HOME/qutebrowser/config.py; mode "default"
 

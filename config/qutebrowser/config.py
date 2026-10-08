@@ -717,6 +717,8 @@ config.set("content.blocking.enabled", False, "*.taboola.com")
 config.set("content.blocking.enabled", False, "*.realizeperformance.com")
 config.set("content.blocking.enabled", False, "*.tradedoubler.com")
 config.set("content.blocking.enabled", False, "*.branch.io")
+config.set("content.blocking.enabled", False, "*.admedia.com")
+config.set("content.blocking.enabled", False, "*.trackier.com")
 
 ## Block subdomains of blocked hosts. Note: If only a single subdomain is
 ## blocked but should be allowed, consider using
@@ -2295,11 +2297,11 @@ c.url.searchengines = {
     "archw": "https://wiki.archlinux.org/index.php?search={}",
     "nixw": "https://wiki.nixos.org/w/index.php?search={}",
     "nixpkgs": "https://search.nixos.org/packages?query={}",
+    "nixopt": "https://search.nixos.org/options?query={}",
     "exsh": "https://explainshell.com/explain?cmd={}",
-    "affaf": "https://offers-trafficicons.affise.com/affiliates?limit=50&page=1&search[value]={}",
-    "affad": "https://offers-trafficicons.affise.com/advertisers?limit=50&page=1&search[value]={}&search[param]=company_or_email",
-    "tidr": "https://drive.google.com/drive/u/0/search?q={}",
-    "mbc": "https://manjaristas.org/branch_compare?q={}",
+    "affaf": "https://offers-trafficicons.affise.com/affiliates?&search[value]={}&limit=100",
+    "affad": "https://offers-trafficicons.affise.com/advertisers?&search[value]={}&search[param]=company_or_email&limit=100",
+    "affof": "https://offers-trafficicons.affise.com/offers?offer_status=active,disabled,paused&q={}&search_by=id_name&limit=100",
 }
 
 ## Page(s) to open at the start.

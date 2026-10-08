@@ -1,4 +1,4 @@
-cam-local https://192.168.1.1/protect/dashboard/all
+cam-local https://10.1.1.1/protect/dashboard/all
 cam https://yegorov.ui.com/consoles/28704E2262FD00000000081F7E4F00000000088DBE4100000000666F3DFD:788660004/protect/timelapse/68342ad101ee5b03e400042f
 phor https://www.phoronix.com
 rem https://remnote.io/knowledge-base
@@ -51,7 +51,7 @@ dr https://drive.google.com/drive/folders/1ezYytqfwaVERLvA8-r-A7nHMusGcDHne?auth
 drd https://drive.google.com/drive/folders/1nuhHTHiAw4b5mMxS8qtkWX9rL3-fttDr?authuser=yegor@trafficicons.com
 binder https://binder.trafficicons.com
 prp https://www.perplexity.ai
-mbts-vt https://trafficicons.monday.com/boards/1681757334
-msadmin	https://admin.microsoft.com/Adminportal
+mbtec https://trafficicons.monday.com/boards/1752961855
+msadmin https://admin.microsoft.com/Adminportal
 gw https://admin.google.com?authuser=yegor@trafficicons.com
 

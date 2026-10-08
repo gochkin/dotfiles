@@ -6,8 +6,5 @@ if status is-interactive
 	fzf --fish | source
 end
 
-set --global fish_key_bindings fish_default_key_bindings
-
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/home/go4a/applications/google-cloud-sdk/path.fish.inc' ]; . '/home/go4a/applications/google-cloud-sdk/path.fish.inc'; end
+fish_vi_key_bindings
 
